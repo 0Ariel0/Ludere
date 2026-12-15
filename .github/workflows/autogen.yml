@@ -19,7 +19,7 @@ jobs:
       - name: Download ROM into res/raw
         run: |
           mkdir -p app/src/main/res/raw
-          curl -L "COLE_O_LINK_DO_CATBOX_AQUI" -o app/src/main/res/raw/rom
+          curl -L "https://files.catbox.moe/k6uf9j.nds" -o app/src/main/res/raw/rom
 
       - name: Build Release APK
         run: |
