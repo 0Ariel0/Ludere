@@ -1,36 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- A unique identifier for the app (no spaces or special characters allowed) -->
     <string name="config_id">tomodachi_life</string>
-
-    <!-- The pretty name for the app -->
     <string name="config_name">Tomodachi Life</string>
-
-    <!-- LibRetro core to fetch for this ROM (excluding _libretro_android.so) -->
     <string name="config_core">desmume</string>
-
-    <!-- Load ROM directly from memory; larger games should have this disabled -->
     <bool name="config_load_bytes">false</bool>
 
-    <!-- Core variables (key=value separated by commas) -->
-    <string name="config_variables">desmume_pointer_type=touch,desmume_pointer_mouse=enabled</string>
+    <!-- Toque ativado + otimizações de áudio -->
+    <string name="config_variables">desmume_pointer_type=touch,desmume_pointer_mouse=enabled,desmume_frameskip=1,desmume_cpu_mode=jit,desmume_jit_block_size=100,desmume_spu_interpolation=none</string>
 
-    <!-- Fast forward speed multiplier -->
     <integer name="config_fast_forward_multiplier">2</integer>
-
-    <!-- Fullscreen mode to hide system bars -->
     <bool name="config_fullscreen">true</bool>
 
-    <!-- Orientation modes: 1 = Portrait (Em pé) -->
-    <integer name="config_orientation">1</integer>
+    <!-- 3 = Permite girar a tela livremente (em pé ou deitado) -->
+    <integer name="config_orientation">3</integer>
 
-    <!-- Gamepad virtual ativado como garantia junto com o toque -->
+    <!-- Botões ativados novamente -->
     <bool name="config_gamepad">true</bool>
-
-    <!-- Should we vibrate on touch? -->
     <bool name="config_gamepad_haptic">true</bool>
 
-    <!-- GamePad buttons to display -->
     <bool name="config_gamepad_a">true</bool>
     <bool name="config_gamepad_b">true</bool>
     <bool name="config_gamepad_x">true</bool>
@@ -39,7 +26,5 @@
     <bool name="config_gamepad_select">true</bool>
     <bool name="config_gamepad_l1">false</bool>
     <bool name="config_gamepad_r1">false</bool>
-
-    <!-- Should the left DPAD be replaced with an analog stick? -->
     <bool name="config_left_analog">false</bool>
 </resources>
