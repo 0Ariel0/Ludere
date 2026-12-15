@@ -21,6 +21,20 @@ jobs:
           mkdir -p app/src/main/res/raw
           curl -L "https://files.catbox.moe/k6uf9j.nds" -o app/src/main/res/raw/rom
 
+      - name: Update App Icon
+        run: |
+          sudo apt-get update && sudo apt-get install -y imagemagick
+          curl -L -A "Mozilla/5.0" "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Tomodachi_Life_series_logo_2026.png/960px-Tomodachi_Life_series_logo_2026.png" -o icon_raw.png
+          convert icon_raw.png -background white -gravity center -resize 460x460 -extent 512x512 icon_square.png
+          cp icon_square.png app/src/main/ic_launcher-playstore.png
+          for dir in app/src/main/res/mipmap-*; do
+            if [ -d "$dir" ]; then
+              cp icon_square.png "$dir/ic_launcher.png" 2>/dev/null || true
+              cp icon_square.png "$dir/ic_launcher_round.png" 2>/dev/null || true
+            fi
+          done
+          rm -rf app/src/main/res/mipmap-anydpi-v26
+
       - name: Build Release APK
         run: |
           chmod +x gradlew
@@ -29,5 +43,5 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Tomodachi-APK
+          name: Tomodachi-Life-APK
           path: app/build/outputs/apk/release/*.apk
